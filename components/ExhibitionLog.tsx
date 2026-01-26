@@ -1,0 +1,127 @@
+
+import React from 'react';
+import { Exhibition } from '../types';
+import { MapPin, Calendar, ArrowUpRight } from 'lucide-react';
+import { Language, translations } from '../translations';
+
+const exhibitions: Exhibition[] = [
+  { 
+    id: '1', 
+    title: "Remember to try again // N'oubliez pas d'essayer à nouveau", 
+    location: 'QEII Gallery, Regina, SK', 
+    date: '2026', 
+    status: 'upcoming' 
+  },
+  { 
+    id: '2', 
+    title: 'Overlap (with SK Printmakers)', 
+    location: 'Station Arts Centre, Rosthern, SK', 
+    date: '2025', 
+    status: 'upcoming' 
+  },
+  { 
+    id: '3', 
+    title: "Soirée d’Art: Exposition d'art émergent fransaskois", 
+    location: 'La Cité, Regina, SK', 
+    date: '2025', 
+    status: 'upcoming' 
+  },
+  { 
+    id: '4', 
+    title: 'Echoes from the Land', 
+    location: 'Dunlop Art Gallery, Regina, SK', 
+    date: '2024', 
+    status: 'current' 
+  },
+  { 
+    id: '5', 
+    title: 'STUFF of Printmaking', 
+    location: 'Art Gallery of Regina, SK', 
+    date: '2024', 
+    status: 'past' 
+  },
+  { 
+    id: '6', 
+    title: 'FROST Festival: Artist Talk & Exhibition', 
+    location: 'Regina, SK', 
+    date: '2023', 
+    status: 'past' 
+  },
+  { 
+    id: '7', 
+    title: 'Flatgrafika: 2nd Printmaking Symposium', 
+    location: 'Saskatoon, SK', 
+    date: '2022', 
+    status: 'past' 
+  },
+];
+
+interface ExhibitionLogProps {
+  language: Language;
+}
+
+const ExhibitionLog: React.FC<ExhibitionLogProps> = ({ language }) => {
+  const t = translations[language].exhibitions;
+
+  return (
+    <section className="py-32 px-6 bg-void-black text-white border-y border-white/5">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+          
+          <div className="sticky top-32">
+            <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-6 block">{t.history}</span>
+            <h2 className="text-6xl md:text-8xl font-serif font-bold tracking-tighter mb-8">{t.title}</h2>
+            <p className="text-gray-400 max-w-sm text-sm leading-relaxed italic mb-12">
+              {t.desc}
+            </p>
+            
+            <div className="relative aspect-square overflow-hidden border border-white/10 group">
+               <img src="https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/MVida%20headshot.jpg?alt=media&token=9abca39f-ee77-4f90-8a15-b4d3c5b2781b" alt="Studio Detail" className="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-opacity duration-1000" />
+               <div className="absolute inset-0 bg-gradient-to-t from-void-black to-transparent"></div>
+               <div className="absolute bottom-8 left-8">
+                  <p className="text-[8px] uppercase tracking-[0.4em] font-mono text-white/50 mb-2">{t.internal}</p>
+                  <p className="text-xs uppercase tracking-widest text-white">{t.archive}</p>
+               </div>
+            </div>
+          </div>
+
+          <div className="space-y-24 pt-12">
+            {exhibitions.map((ex) => (
+              <div key={ex.id} className="group relative">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className={`w-2 h-2 rounded-full ${ex.status === 'current' ? 'bg-green-500 animate-pulse' : ex.status === 'upcoming' ? 'bg-white' : 'bg-white/10'}`}></span>
+                    <span className="text-[9px] uppercase tracking-[0.4em] text-gray-500 font-mono">{t.status[ex.status]}</span>
+                  </div>
+                  <ArrowUpRight className="text-white/20 group-hover:text-white transition-colors" size={20} />
+                </div>
+                
+                <div className="space-y-4">
+                  <h3 className="text-4xl md:text-5xl font-serif tracking-tight group-hover:italic transition-all duration-500">{ex.title}</h3>
+                  <div className="flex flex-wrap gap-8 text-[11px] uppercase tracking-[0.2em] text-gray-400 font-bold">
+                    <div className="flex items-center gap-2">
+                      <MapPin size={12} className="text-white/30" />
+                      {ex.location}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Calendar size={12} className="text-white/30" />
+                      {ex.date}
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-12 h-[1px] w-full bg-white/5 group-hover:bg-white/20 transition-colors"></div>
+              </div>
+            ))}
+            
+            <button className="w-full py-10 border border-dashed border-white/10 text-[10px] uppercase tracking-[0.5em] text-gray-500 hover:text-white hover:border-white/30 transition-all">
+              {t.cv}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ExhibitionLog;
