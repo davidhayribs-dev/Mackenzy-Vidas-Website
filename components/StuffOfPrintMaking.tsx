@@ -4,22 +4,16 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from './ScrollReveal';
 import { translations } from '../translations';
-import LazyTikTok from './LazyTikTok';
+import LazyYouTube from './LazyYouTube';
 
-const tikTokVideos = [
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6977943562554019077", id: "6977943562554019077" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6956834425460100358", id: "6956834425460100358" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/7030307354356829445", id: "7030307354356829445" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/7013759749984587013", id: "7013759749984587013" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6977943562554019077", id: "6977943562554019077-dup" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6947473688384032006", id: "6947473688384032006" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6953035048639663365", id: "6953035048639663365" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6947473944047799557", id: "6947473944047799557" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6944924822572961029", id: "6944924822572961029" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6940875454274391302", id: "6940875454274391302" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6925637398969847046", id: "6925637398969847046" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6912300000991104261", id: "6912300000991104261" },
-    { cite: "https://www.tiktok.com/@mvidaaaa/video/6837653607328861446", id: "6837653607328861446" },
+const youTubeVideos = [
+    { id: "GzSXexGhIZs", title: "HOW 2 make an #ecoprint w/ plants + #watercolour" },
+    { id: "hSZHQoxhlPE", title: "Screeprints at a studio in NYC" },
+    { id: "GEVSC7H_ZHg", title: "#Printmaking #artistresidency" },
+    { id: "Y5kvvc39pG0", title: "Intaglio printmaking involves engraving on metal plates" },
+    { id: "Z9JVrzAkH4s", title: "#Collagraph #printmaking w/ carborundum!" },
+    { id: "hG1BVFrIQTo", title: "Letterpress printing process" },
+    { id: "SbLoaf49Msc", title: "Printmaking - Intaglio copper plate on Washi paper" },
 ];
 
 // Add language props interface
@@ -114,11 +108,11 @@ const StuffOfPrintMaking: React.FC<StuffOfPrintMakingProps> = ({ language = 'en'
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {tikTokVideos.map((video, index) => (
-                            <LazyTikTok
+                        {youTubeVideos.map((video, index) => (
+                            <LazyYouTube
                                 key={`${video.id}-${index}`}
-                                videoId={video.id.split('-')[0]}
-                                cite={video.cite}
+                                videoId={video.id}
+                                title={video.title}
                             />
                         ))}
                     </div>
