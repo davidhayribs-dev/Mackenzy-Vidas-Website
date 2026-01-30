@@ -1,31 +1,81 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Gallery from './components/Gallery';
-import ExhibitionLog from './components/ExhibitionLog';
-import Store from './components/Store';
-import Oracle from './components/Oracle';
-import Contact from './components/Contact';
 import { Section } from './types';
 import { Language, translations } from './translations';
+import ScrollToTop from './components/ScrollToTop';
+import Footer from './components/Footer';
+
+// Lazy load components
+const Home = React.lazy(() => import('./components/Home'));
+const CollectionPage = React.lazy(() => import('./components/CollectionPage'));
+const StuffOfPrintMaking = React.lazy(() => import('./components/StuffOfPrintMaking'));
+const ExpoDart = React.lazy(() => import('./components/ExpoDart'));
+
+// Loading component
+const Loading = () => (
+  <div className="min-h-screen bg-void-black flex items-center justify-center">
+    <div className="animate-pulse text-white text-xl">Loading...</div>
+  </div>
+);
 
 const App: React.FC = () => {
   const [currentSection, setCurrentSection] = useState<Section>(Section.HOME);
   const [language, setLanguage] = useState<Language>('en');
+  const [pendingScroll, setPendingScroll] = useState<Section | null>(null);
 
-  const t = translations[language];
+  const location = useLocation();
+  const navigate = useNavigate();
+
+
 
   const scrollToSection = (section: Section) => {
-    setCurrentSection(section);
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (section === Section.PRINTING) {
+      navigate('/stuff-of-printmaking');
+      return;
+    }
+
+    if (section === Section.EXPO) {
+      navigate('/expo-dart');
+      return;
+    }
+
+    if (location.pathname !== '/') {
+      setPendingScroll(section);
+      navigate('/');
+    } else {
+      const element = document.getElementById(section);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        setCurrentSection(section);
+      }
     }
   };
 
+  // Handle pending scroll after navigation or location state
   useEffect(() => {
+    const targetSection = pendingScroll || (location.state as any)?.scrollTo;
+
+    if (location.pathname === '/' && targetSection) {
+      // Small timeout to ensure DOM is ready
+      setTimeout(() => {
+        const element = document.getElementById(targetSection);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          setCurrentSection(targetSection);
+        }
+        setPendingScroll(null);
+        // Clear state to prevent scroll on refresh if desired, but tricky with React Router
+        window.history.replaceState({}, document.title);
+      }, 100);
+    }
+  }, [location.pathname, pendingScroll, location.state]);
+
+  // Scroll spy (only active on Home)
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+
     const handleScroll = () => {
       const sections = Object.values(Section);
       for (const section of sections) {
@@ -42,46 +92,31 @@ const App: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   return (
     <div className="bg-void-black min-h-screen text-white font-sans selection:bg-black selection:text-white">
-      <Navbar 
-        currentSection={currentSection} 
-        onNavigate={scrollToSection} 
-        language={language} 
+      <ScrollToTop />
+      <Navbar
+        currentSection={currentSection}
+        onNavigate={scrollToSection}
+        language={language}
         setLanguage={setLanguage}
       />
-      
+
       <main>
-        <div id={Section.HOME}>
-          <Hero onExplore={() => scrollToSection(Section.ABOUT)} language={language} />
-        </div>
-
-        <div id={Section.ABOUT}>
-          <About language={language} />
-        </div>
-        
-        <div id={Section.GALLERY}>
-          <Gallery language={language} />
-        </div>
-        
-        <div id={Section.ARCHIVE}>
-          <ExhibitionLog language={language} />
-        </div>
-
-        <div id={Section.STORE}>
-          <Store language={language} />
-        </div>
-        
-        <div id={Section.ORACLE}>
-          <Oracle language={language} />
-        </div>
-        
-        <div id={Section.CONTACT}>
-          <Contact language={language} />
-        </div>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/" element={<Home language={language} onExplore={() => scrollToSection(Section.ABOUT)} />} />
+            <Route path="/illustrations" element={<CollectionPage category="illustration" language={language} />} />
+            <Route path="/paintings" element={<CollectionPage category="painting" language={language} />} />
+            <Route path="/murals" element={<CollectionPage category="mural" language={language} />} />
+            <Route path="/stuff-of-printmaking" element={<StuffOfPrintMaking language={language} />} />
+            <Route path="/expo-dart" element={<ExpoDart language={language} />} />
+          </Routes>
+        </Suspense>
       </main>
+      <Footer language={language} />
     </div>
   );
 };

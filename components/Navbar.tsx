@@ -29,26 +29,31 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
     { id: Section.ABOUT, label: t.artist },
     { id: Section.GALLERY, label: t.artworks },
     { id: Section.ARCHIVE, label: t.exhibitions },
+    { id: Section.EXPO, label: t.expo },
+    { id: Section.PRINTING, label: t.printing },
     { id: Section.STORE, label: t.artifacts },
-    { id: Section.ORACLE, label: t.oracle },
+    { id: Section.MEDIA, label: t.media },
+
     { id: Section.CONTACT, label: t.contact },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? 'bg-void-black/90 backdrop-blur-md py-4 border-b border-white/5' : 'bg-transparent py-8'
-      }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-void-black/90 backdrop-blur-md py-4 border-b border-white/5' : 'bg-transparent py-8'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <div className="flex items-center gap-8">
           <button
             onClick={() => onNavigate(Section.HOME)}
-            className={`text-2xl font-serif font-bold tracking-tighter hover:opacity-80 transition-opacity ${
-              currentSection === Section.STORE && !isScrolled ? 'text-black md:text-white' : 'text-white' 
-            }`}
+            className="hover:opacity-80 transition-opacity"
           >
-            MACKENZY VIDA
+            {/* Replaced Text with Image Logo */}
+            <img
+              src="/logo.avif"
+              alt="Mackenzy Vida"
+              className={`h-8 md:h-10 w-auto object-contain transition-all duration-300 ${currentSection === Section.STORE && !isScrolled ? 'invert' : ''}`} // Invert if on Store (white bg)
+            />
           </button>
         </div>
 
@@ -58,18 +63,19 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`text-[9px] tracking-[0.3em] uppercase transition-all duration-300 relative group ${
-                  currentSection === item.id 
-                    ? (item.id === Section.STORE && !isScrolled ? 'text-black font-bold' : 'text-white font-bold') 
-                    : (currentSection === Section.STORE && !isScrolled ? 'text-gray-500 hover:text-black' : 'text-gray-400 hover:text-white')
-                }`}
+                className={`text-[9px] tracking-[0.3em] uppercase transition-all duration-300 relative group overflow-hidden ${currentSection === item.id
+                  ? (item.id === Section.STORE && !isScrolled ? 'text-black font-bold' : 'text-white font-bold')
+                  : (currentSection === Section.STORE && !isScrolled ? 'text-gray-500 hover:text-black' : 'text-gray-400 hover:text-white')
+                  }`}
               >
-                {item.label}
-                <span className={`absolute -bottom-2 left-0 w-full h-[1px] transform origin-left transition-transform duration-500 ${
-                   currentSection === Section.STORE && !isScrolled ? 'bg-black' : 'bg-white'
-                } ${
-                  currentSection === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}></span>
+                <span className="relative z-10 inline-block transform group-hover:-translate-y-1 transition-transform duration-300">
+                  {item.label}
+                </span>
+
+                {/* Magnetic / Sliding Underline */}
+                <span className={`absolute bottom-0 left-0 w-full h-[1px] transform origin-left transition-transform duration-500 ease-out ${currentSection === Section.STORE && !isScrolled ? 'bg-black' : 'bg-white'
+                  } ${currentSection === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}></span>
               </button>
             ))}
           </div>
@@ -78,14 +84,14 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
 
           <div className="flex items-center gap-3">
             <Globe size={14} className={currentSection === Section.STORE && !isScrolled ? 'text-black' : 'text-gray-500'} />
-            <button 
+            <button
               onClick={() => setLanguage('en')}
               className={`text-[9px] font-bold tracking-widest ${language === 'en' ? (currentSection === Section.STORE && !isScrolled ? 'text-black' : 'text-white') : 'text-gray-600'}`}
             >
               EN
             </button>
             <span className="text-gray-700 text-[8px]">/</span>
-            <button 
+            <button
               onClick={() => setLanguage('fr')}
               className={`text-[9px] font-bold tracking-widest ${language === 'fr' ? (currentSection === Section.STORE && !isScrolled ? 'text-black' : 'text-white') : 'text-gray-600'}`}
             >
@@ -104,16 +110,15 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
 
       {isMobileMenuOpen && (
         <div className="absolute top-0 left-0 h-screen w-full bg-void-black flex flex-col items-center justify-center space-y-8 animate-fade-in z-40">
-           {navItems.map((item) => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => {
                 onNavigate(item.id);
                 setIsMobileMenuOpen(false);
               }}
-              className={`text-xl tracking-[0.2em] uppercase font-serif ${
-                currentSection === item.id ? 'text-white italic underline underline-offset-8' : 'text-gray-600'
-              }`}
+              className={`text-xl tracking-[0.2em] uppercase font-serif ${currentSection === item.id ? 'text-white italic underline underline-offset-8' : 'text-gray-600'
+                }`}
             >
               {item.label}
             </button>

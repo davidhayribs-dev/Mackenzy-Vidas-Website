@@ -6,7 +6,7 @@ export interface ArtPiece {
   year: string;
   description: string;
   medium: string;
-  category: 'illustration' | 'painting' | 'printmaking';
+  category: 'illustration' | 'painting' | 'printmaking' | 'mural';
 }
 
 export interface Exhibition {
@@ -33,19 +33,16 @@ export interface Track {
   album: string;
 }
 
-export interface OracleMessage {
-  id: string;
-  role: 'user' | 'model';
-  text: string;
-  timestamp: Date;
-}
-
 export enum Section {
   HOME = 'home',
   ABOUT = 'about',
   GALLERY = 'gallery',
   ARCHIVE = 'archive',
   STORE = 'store',
-  ORACLE = 'oracle',
+  PRINTING = 'printing',
+  MEDIA = 'media',
+  EXPO = 'expo',
   CONTACT = 'contact'
 }
+
+

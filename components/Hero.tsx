@@ -1,5 +1,4 @@
-
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { Language, translations } from '../translations';
 
@@ -10,51 +9,135 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
   const t = translations[language].hero;
+  const [showVisualArtist, setShowVisualArtist] = useState(false);
+  const [startTypewriter, setStartTypewriter] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    // Scroll listener for Parallax
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+    window.addEventListener('scroll', handleScroll);
+
+    // Timers based on Video START
+    // "Visual Artist": 1s after start
+    const artistTimer = setTimeout(() => {
+      setShowVisualArtist(true);
+    }, 1000);
+
+    // Subtitle: 1.5s after start
+    const subtitleTimer = setTimeout(() => {
+      setStartTypewriter(true);
+    }, 1500);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(artistTimer);
+      clearTimeout(subtitleTimer);
+    };
+  }, []);
+
+  const handleVideoEnd = () => {
+    setVideoEnded(true);
+  };
 
   return (
-    <section className="h-screen w-full flex flex-col justify-center items-center relative overflow-hidden bg-void-black">
-      {/* Background Pulse Animation (Circles) */}
-      <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-        <div className="absolute w-[600px] h-[600px] border border-white/10 rounded-full animate-pulse-slow opacity-0"></div>
-        <div className="absolute w-[900px] h-[900px] border border-white/5 rounded-full animate-pulse-slow delay-1000 opacity-0"></div>
-        <div className="absolute w-[1200px] h-[1200px] border border-white/[0.03] rounded-full animate-pulse-slow delay-[2000ms] opacity-0"></div>
-        <div className="absolute w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px] animate-pulse-slow delay-[3000ms] opacity-0"></div>
-      </div>
+    <div className="relative h-screen bg-void-black overflow-hidden flex flex-col items-center justify-center">
 
-      <div className="absolute inset-0 opacity-10 z-0 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
-      
-      <div className="z-10 text-center px-4 animate-slide-up">
-        <div className="flex items-center justify-center gap-4 mb-6">
-          <span className="w-8 h-[1px] bg-white/20"></span>
-          <h2 className="text-[10px] md:text-xs tracking-[0.5em] text-gray-500 uppercase font-mono">{t.subtitle}</h2>
-          <span className="w-8 h-[1px] bg-white/20"></span>
-        </div>
-        
-        <h1 className="text-7xl md:text-[12rem] font-serif font-bold text-white mb-8 tracking-tighter leading-none select-none">
-          MACKENZY
-        </h1>
-        
-        <p className="max-w-lg mx-auto text-gray-400 text-sm md:text-base leading-relaxed mb-16 font-light italic">
-          {t.description}
-        </p>
-        
-        <button
-          onClick={onExplore}
-          className="group relative inline-flex items-center gap-6 px-12 py-5 bg-white text-black text-[10px] uppercase tracking-[0.4em] font-bold hover:bg-gray-100 transition-all shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+      {/* Background Video */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+          onEnded={handleVideoEnd}
         >
-          {t.cta}
-          <span className="w-4 h-[1px] bg-black group-hover:w-8 transition-all"></span>
-        </button>
+          <source src="/hero-animation.mp4" type="video/mp4" />
+        </video>
+        {/* Local Overlay: 80% opacity as set by user */}
+        <div className="absolute inset-0 bg-black/80 z-10"></div>
       </div>
 
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-10">
-        <span className="text-[8px] uppercase tracking-[0.8em] text-gray-600 vertical-text mb-4">{t.discovery}</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white/20 to-transparent"></div>
-      </div>
+      {/* Content */}
+      <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4 w-full max-w-7xl mx-auto">
 
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/[0.02] to-transparent pointer-events-none z-0"></div>
-      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white/5 z-0"></div>
-    </section>
+        {/* Visual Artist - Smaller, appears 1s into video */}
+        <div
+          className={`transition-opacity duration-1000 ease-in-out ${showVisualArtist ? 'opacity-100' : 'opacity-0'}`}
+          style={{ transform: `translate3d(0, ${scrollY * 0.0}px, 0)` }}
+        >
+          <h2 className="text-xs md:text-sm font-light text-white/80 uppercase tracking-[0.2em] mb-2 md:mb-4">
+            {t.visualArtist || "Visual Artist"}
+          </h2>
+        </div>
+
+        {/* MACKENZY VIDA - NO Parallax Effect as requested */}
+        <h1
+          className="text-[15vw] md:text-[12vw] leading-[0.8] font-bold text-white tracking-tighter mix-blend-overlay opacity-90 select-none"
+        >
+          MACKENZY
+          <br />
+          <span className="block text-[12vw] md:text-[10vw]">VIDA</span>
+        </h1>
+
+        {/* Typewriter Subtitle - Bigger than Visual Artist, starts 1.5s after video START */}
+        <div
+          className="mt-6 md:mt-8 h-8 md:h-12 overflow-hidden"
+          style={{ transform: `translate3d(0, ${scrollY * -0.0}px, 0)` }}
+        >
+          {/* Subtitle text size increased */}
+          <div className="text-xl md:text-5xl">
+            <Typewriter text={t.mackOfManyTrades || "Mack of Many Trades"} delay={0} shouldStart={startTypewriter} />
+          </div>
+        </div>
+
+        {/* Explore Button - Fades in with subtitle */}
+        <div
+          className={`mt-12 md:mt-16 transition-opacity duration-1000 delay-500 ${startTypewriter ? 'opacity-100' : 'opacity-0'}`}
+          style={{ transform: `translate3d(0, ${scrollY * -0.0}px, 0)` }}
+        >
+          <button
+            onClick={onExplore}
+            className="text-white/60 hover:text-white text-[10px] md:text-xs uppercase tracking-[0.3em] transition-colors flex flex-col items-center gap-2"
+          >
+            {t.cta}
+            <ArrowDown className="w-4 h-4 animate-bounce" />
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+};
+
+// Simple Typewriter Component
+const Typewriter: React.FC<{ text: string, delay: number, shouldStart?: boolean }> = ({ text = "", delay, shouldStart = true }) => {
+  const [displayText, setDisplayText] = useState('');
+  const [hasStarted, setHasStarted] = useState(false);
+
+  useEffect(() => {
+    if (!shouldStart || hasStarted || !text) return;
+
+    setHasStarted(true);
+    const timeout = setTimeout(() => {
+      let i = 0;
+      const interval = setInterval(() => {
+        setDisplayText(text.substring(0, i + 1));
+        i++;
+        if (i === text.length) clearInterval(interval);
+      }, 100); // Speed of typing
+      return () => clearInterval(interval);
+    }, delay);
+    return () => clearTimeout(timeout);
+  }, [text, delay, shouldStart, hasStarted]);
+
+  return (
+    <p className="font-light italic text-white/70 font-serif border-r-2 border-white/50 pr-1 animate-pulse inline-block">
+      {displayText}
+    </p>
   );
 };
 
