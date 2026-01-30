@@ -45,7 +45,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ language }) => {
     };
 
     return (
-        <div className="py-32 bg-void-black text-white border-t border-white/5">
+        <div className="py-16 md:py-32 bg-void-black text-white border-t border-white/5">
             <div className="max-w-2xl mx-auto px-6">
                 <ScrollReveal animation="animate-slide-up">
                     <div className="text-center mb-16">

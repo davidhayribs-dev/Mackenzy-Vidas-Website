@@ -27,7 +27,7 @@ const LogoMarquee: React.FC<{ customSponsors?: Sponsor[] }> = ({ customSponsors 
     const displaySponsors = customSponsors || sponsors;
 
     return (
-        <div className="py-24 overflow-hidden bg-void-black relative border-y border-white/5">
+        <div className="py-12 md:py-24 overflow-hidden bg-void-black relative border-y border-white/5">
             <style>{`
         @keyframes scroll {
           0% { transform: translateX(0); }
@@ -41,7 +41,7 @@ const LogoMarquee: React.FC<{ customSponsors?: Sponsor[] }> = ({ customSponsors 
         }
       `}</style>
 
-            <div className="flex w-fit animate-scroll space-x-24 items-center">
+            <div className="flex w-fit animate-scroll space-x-12 md:space-x-24 items-center">
                 {/* Double the list to create seamless loop */}
                 {[...displaySponsors, ...displaySponsors].map((sponsor, index) => (
                     <a
@@ -54,7 +54,7 @@ const LogoMarquee: React.FC<{ customSponsors?: Sponsor[] }> = ({ customSponsors 
                         <img
                             src={`/images/logos/${sponsor.logo}`}
                             alt={sponsor.name}
-                            className="h-16 w-auto object-contain transition-all duration-300"
+                            className="h-12 md:h-16 w-auto object-contain transition-all duration-300"
                         />
                     </a>
                 ))}

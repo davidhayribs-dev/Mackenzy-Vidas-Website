@@ -82,15 +82,15 @@ const ExhibitionLog: React.FC<ExhibitionLogProps> = ({ language }) => {
   }, []);
 
   return (
-    <section className="py-32 px-6 bg-void-black text-white border-y border-white/5">
+    <section className="py-16 md:py-32 px-6 bg-void-black text-white border-y border-white/5">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-start">
 
           <div className="sticky top-32">
             <ScrollReveal animation="animate-slide-up">
               <div>
                 <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-6 block">{t.history}</span>
-                <h2 className="text-6xl md:text-8xl font-serif font-bold tracking-tighter mb-8">{t.title}</h2>
+                <h2 className="text-4xl md:text-8xl font-serif font-bold tracking-tighter mb-8">{t.title}</h2>
                 <p className="text-gray-400 max-w-sm text-sm leading-relaxed italic mb-12">
                   {t.desc}
                 </p>
@@ -114,7 +114,7 @@ const ExhibitionLog: React.FC<ExhibitionLogProps> = ({ language }) => {
             </ScrollReveal>
           </div>
 
-          <div className="space-y-24 pt-12">
+          <div className="space-y-12 md:space-y-24 pt-12">
             {t.items.map((ex: any, index: number) => (
               <ScrollReveal key={ex.id} animation="animate-slide-up" delay={`${index * 0.1}s`}>
                 <div className="group relative">

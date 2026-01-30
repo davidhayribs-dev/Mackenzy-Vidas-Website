@@ -38,14 +38,14 @@ const CollectionPage: React.FC<CollectionPageProps> = ({ category, language }) =
 
     return (
         <div className="min-h-screen bg-white text-black pt-20">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
-                <Link to="/" className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-gray-400 hover:text-black mb-12 transition-colors">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-12">
+                <Link to="/" className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-gray-400 hover:text-black mb-8 md:mb-12 transition-colors">
                     <ArrowLeft size={16} /> {language === 'en' ? 'Back to Gallery' : 'Retour à la galerie'}
                 </Link>
 
-                <div className="mb-24">
+                <div className="mb-12 md:mb-24">
                     <ScrollReveal animation="animate-slide-up">
-                        <h1 className="text-6xl md:text-9xl font-serif tracking-tighter mb-8">
+                        <h1 className="text-6xl md:text-9xl font-serif tracking-tighter mb-6 md:mb-8">
                             {(categoryInfo as any)?.name || category}
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-500 max-w-2xl font-light italic">
@@ -54,7 +54,7 @@ const CollectionPage: React.FC<CollectionPageProps> = ({ category, language }) =
                     </ScrollReveal>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
                     {filteredArtworks.map((art, index) => (
                         <ScrollReveal key={art.id} animation="animate-fade-in" delay={`${index * 0.1}s`}>
                             <div

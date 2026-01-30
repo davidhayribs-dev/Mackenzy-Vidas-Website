@@ -23,15 +23,15 @@ const About: React.FC<AboutProps> = ({ language }) => {
   }, []);
 
   return (
-    <section className="py-32 px-6 bg-void-black text-white overflow-hidden">
+    <section className="py-16 md:py-32 px-6 bg-void-black text-white overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 items-start">
 
           <div className="lg:col-span-7 space-y-12">
             <ScrollReveal animation="animate-slide-up" duration="1s">
               <div>
                 <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-4 block">{t.manifesto}</span>
-                <h2 className="text-6xl md:text-8xl font-serif font-bold tracking-tighter leading-none mb-8">
+                <h2 className="text-5xl md:text-8xl font-serif font-bold tracking-tighter leading-none mb-8">
                   <StaggeredText text="Mackenzy" /> <br />
                   <StaggeredText text="Vida" initialDelay={0.3} />
                 </h2>

@@ -39,7 +39,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-void-black/90 backdrop-blur-md py-4 border-b border-white/5' : 'bg-transparent py-8'
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-void-black/90 backdrop-blur-md py-4 border-b border-white/5' : 'bg-transparent py-6 md:py-8'
         }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
@@ -117,7 +117,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentSection, onNavigate, language, s
                 onNavigate(item.id);
                 setIsMobileMenuOpen(false);
               }}
-              className={`text-xl tracking-[0.2em] uppercase font-serif ${currentSection === item.id ? 'text-white italic underline underline-offset-8' : 'text-gray-600'
+              className={`text-2xl md:text-3xl tracking-[0.2em] uppercase font-serif ${currentSection === item.id ? 'text-white italic underline underline-offset-8' : 'text-gray-600'
                 }`}
             >
               {item.label}

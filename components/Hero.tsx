@@ -89,7 +89,7 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
           style={{ transform: `translate3d(0, ${scrollY * -0.0}px, 0)` }}
         >
           {/* Subtitle text size increased */}
-          <div className="text-xl md:text-5xl">
+          <div className="text-2xl md:text-5xl">
             <Typewriter text={t.mackOfManyTrades || "Mack of Many Trades"} delay={0} shouldStart={startTypewriter} />
           </div>
         </div>

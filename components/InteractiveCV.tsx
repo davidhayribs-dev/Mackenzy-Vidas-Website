@@ -9,14 +9,14 @@ const InteractiveCV: React.FC = () => {
             <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0 lg:divide-x divide-black/10 shadow-2xl overflow-hidden my-12 bg-white">
 
                 {/* PAGE 1: ARTIST PROFILE & FOUNDATION */}
-                <div className="p-12 md:p-24 space-y-16 relative overflow-hidden group">
+                <div className="p-6 md:p-12 lg:p-24 space-y-12 md:space-y-16 relative overflow-hidden group">
                     {/* Watermark/Background Decoration */}
                     <div className="absolute top-0 left-0 w-full h-2 bg-black"></div>
                     <div className="absolute top-10 right-10 opacity-5 text-9xl font-serif select-none pointer-events-none">01</div>
 
                     {/* Header */}
                     <div className="text-center space-y-6">
-                        <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tighter">MACKENZY VIDA</h1>
+                        <h1 className="text-4xl md:text-7xl font-serif font-bold tracking-tighter">MACKENZY VIDA</h1>
                         <div className="flex flex-col items-center gap-2">
                             <p className="text-sm uppercase tracking-[0.3em] font-bold">Visual Artist & Printmaker</p>
                             <a href="https://www.mackenzyvida.com/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-black transition-colors border-b border-transparent hover:border-black text-sm">
@@ -121,7 +121,7 @@ const InteractiveCV: React.FC = () => {
                 </div>
 
                 {/* PAGE 2: EXHIBITIONS & MEDIA */}
-                <div className="p-12 md:p-24 space-y-16 relative bg-gray-50/50">
+                <div className="p-6 md:p-12 lg:p-24 space-y-12 md:space-y-16 relative bg-gray-50/50">
                     <div className="absolute top-0 right-0 w-full h-2 bg-black lg:hidden"></div>
                     <div className="absolute top-10 right-10 opacity-5 text-9xl font-serif select-none pointer-events-none">02</div>
 

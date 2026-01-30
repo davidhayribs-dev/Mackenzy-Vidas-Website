@@ -17,9 +17,9 @@ const ArtSection: React.FC<{
   collectionLink: string,
   onSelect: (art: ArtPiece) => void
 }> = ({ title, description, items, viewCollectionText, collectionLink, onSelect }) => (
-  <div className="mb-40">
+  <div className="mb-20 md:mb-40">
     <ScrollReveal animation="animate-slide-up">
-      <div className="flex flex-col md:flex-row justify-between items-baseline gap-8 mb-16 border-b border-black/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-baseline gap-8 mb-8 md:mb-16 border-b border-black/5 pb-8">
         <div className="max-w-xl">
           <h3 className="text-4xl md:text-6xl font-serif font-bold tracking-tighter mb-4">{title}</h3>
           <p className="text-gray-500 text-sm leading-relaxed font-light italic">{description}</p>
@@ -30,7 +30,7 @@ const ArtSection: React.FC<{
       </div>
     </ScrollReveal>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
       {items.slice(0, 6).map((art, index) => (
         <ScrollReveal key={art.id} animation="animate-fade-in" delay={`${index * 0.1}s`}>
           <div
@@ -66,9 +66,9 @@ const Gallery: React.FC<{ language: Language }> = ({ language }) => {
   const getArtworks = (cat: ArtPiece['category']) => artworks.filter(a => a.category === cat);
 
   return (
-    <section className="py-32 px-6 md:px-12 bg-white text-black relative">
+    <section className="py-16 md:py-32 px-6 md:px-12 bg-white text-black relative">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-32">
+        <div className="mb-20 md:mb-32">
           <span className="text-[10px] uppercase tracking-[0.5em] text-gray-400 font-mono mb-4 block">{t.index}</span>
           <h2 className="text-6xl md:text-9xl font-serif tracking-tighter mb-12">
             <StaggeredText text={t.title} staggerDelay={0.05} />

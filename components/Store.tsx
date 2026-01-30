@@ -12,12 +12,12 @@ const Store: React.FC<StoreProps> = ({ language }) => {
   const t = translations[language].store;
 
   return (
-    <section className="py-32 px-6 bg-white text-black relative">
+    <section className="py-16 md:py-32 px-6 bg-white text-black relative">
       <div className="max-w-7xl mx-auto">
         <ScrollReveal animation="animate-fade-in" duration="0.5s">
-          <div className="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-8">
+          <div className="flex flex-col md:flex-row justify-between items-baseline mb-10 md:mb-20 gap-8">
             <div>
-              <h2 className="text-5xl md:text-8xl font-serif font-bold tracking-tighter mb-4">{t.title}</h2>
+              <h2 className="text-4xl md:text-8xl font-serif font-bold tracking-tighter mb-4">{t.title}</h2>
               <p className="text-gray-500 text-sm uppercase tracking-[0.3em]">{t.subtitle}</p>
             </div>
 
@@ -29,7 +29,7 @@ const Store: React.FC<StoreProps> = ({ language }) => {
           </div>
         </ScrollReveal>
 
-        <div className="flex flex-col items-center justify-center py-40 border-t border-b border-black/5">
+        <div className="flex flex-col items-center justify-center py-20 md:py-40 border-t border-b border-black/5">
           <h3 className="text-4xl md:text-6xl font-serif italic mb-6 text-gray-300">{t.comingSoon}</h3>
           <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-gray-400">Building Shopping System...</p>
         </div>
