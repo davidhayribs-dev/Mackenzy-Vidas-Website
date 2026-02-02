@@ -6,6 +6,9 @@ import { Section } from './types';
 import { Language, translations } from './translations';
 import ScrollToTop from './components/ScrollToTop';
 import Footer from './components/Footer';
+import { FeedbackProvider } from './components/Feedback/FeedbackContext';
+import FeedbackOverlay from './components/Feedback/FeedbackOverlay';
+import FeedbackButton from './components/Feedback/FeedbackButton';
 
 // Lazy load components
 const Home = React.lazy(() => import('./components/Home'));
@@ -95,29 +98,33 @@ const App: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <div className="bg-void-black min-h-screen text-white font-sans selection:bg-black selection:text-white">
-      <ScrollToTop />
-      <Navbar
-        currentSection={currentSection}
-        onNavigate={scrollToSection}
-        language={language}
-        setLanguage={setLanguage}
-      />
+    <FeedbackProvider>
+      <div className="bg-void-black min-h-screen text-white font-sans selection:bg-black selection:text-white">
+        <ScrollToTop />
+        <FeedbackOverlay />
+        <Navbar
+          currentSection={currentSection}
+          onNavigate={scrollToSection}
+          language={language}
+          setLanguage={setLanguage}
+        />
 
-      <main>
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="/" element={<Home language={language} onExplore={() => scrollToSection(Section.ABOUT)} />} />
-            <Route path="/illustrations" element={<CollectionPage category="illustration" language={language} />} />
-            <Route path="/paintings" element={<CollectionPage category="painting" language={language} />} />
-            <Route path="/murals" element={<CollectionPage category="mural" language={language} />} />
-            <Route path="/stuff-of-printmaking" element={<StuffOfPrintMaking language={language} />} />
-            <Route path="/expo-dart" element={<ExpoDart language={language} />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer language={language} />
-    </div>
+        <main>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/" element={<Home language={language} onExplore={() => scrollToSection(Section.ABOUT)} />} />
+              <Route path="/illustrations" element={<CollectionPage category="illustration" language={language} />} />
+              <Route path="/paintings" element={<CollectionPage category="painting" language={language} />} />
+              <Route path="/murals" element={<CollectionPage category="mural" language={language} />} />
+              <Route path="/stuff-of-printmaking" element={<StuffOfPrintMaking language={language} />} />
+              <Route path="/expo-dart" element={<ExpoDart language={language} />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer language={language} />
+        <FeedbackButton />
+      </div>
+    </FeedbackProvider>
   );
 };
 

@@ -5,6 +5,7 @@ import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { Language, translations } from '../translations';
 import ScrollReveal from './ScrollReveal';
+import FeedbackList from './Feedback/FeedbackList';
 
 interface FooterProps {
     language: Language;
@@ -63,6 +64,7 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
                     </div>
                 </div>
             </ScrollReveal>
+            <FeedbackList />
         </footer>
     );
 };
