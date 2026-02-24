@@ -46,17 +46,13 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
   return (
     <div className="relative h-screen bg-void-black overflow-hidden flex flex-col items-center justify-center">
 
-      {/* Background Video */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          muted
-          playsInline
+        <img
+          src="/images/Landing page-2 (1).jpeg"
+          alt="Mackenzy Vida Hero Background"
           className="w-full h-full object-cover"
-          onEnded={handleVideoEnd}
-        >
-          <source src="/hero-animation.mp4" type="video/mp4" />
-        </video>
+        />
         {/* Local Overlay: 80% opacity as set by user */}
         <div className="absolute inset-0 bg-black/80 z-10"></div>
       </div>
@@ -74,13 +70,14 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
           </h2>
         </div>
 
-        {/* MACKENZY VIDA - NO Parallax Effect as requested */}
+        {/* MACKENZY VIDA - Static Header */}
         <h1
-          className="text-[15vw] md:text-[12vw] leading-[0.8] font-bold text-white tracking-tighter mix-blend-overlay opacity-90 select-none"
+          className="text-[15vw] md:text-[12vw] leading-[0.8] font-bold text-white tracking-tighter mix-blend-overlay opacity-90 select-none text-center w-full py-4 flex flex-col items-center justify-center"
         >
           MACKENZY
-          <br />
-          <span className="block text-[12vw] md:text-[10vw]">VIDA</span>
+          <span className="block text-[12vw] md:text-[10vw]">
+            VIDA
+          </span>
         </h1>
 
         {/* Typewriter Subtitle - Bigger than Visual Artist, starts 1.5s after video START */}
@@ -90,7 +87,7 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
         >
           {/* Subtitle text size increased */}
           <div className="text-2xl md:text-5xl">
-            <Typewriter text={t.mackOfManyTrades || "Mack of Many Trades"} delay={0} shouldStart={startTypewriter} />
+            <Typewriter text={t.mackOfManyTrades || "Welcome to My World"} delay={0} shouldStart={startTypewriter} />
           </div>
         </div>
 
@@ -103,13 +100,12 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
             onClick={onExplore}
             className="text-white/60 hover:text-white text-[10px] md:text-xs uppercase tracking-[0.3em] transition-colors flex flex-col items-center gap-2"
           >
-            {t.cta}
             <ArrowDown className="w-4 h-4 animate-bounce" />
           </button>
         </div>
 
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 

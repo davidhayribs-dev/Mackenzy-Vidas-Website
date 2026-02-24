@@ -140,7 +140,7 @@ export const artworks: ArtPiece[] = [
         year: '2024',
         medium: 'Acrylic on Canvas',
         description: 'Floral study exploring light and texture.',
-        category: 'painting'
+        category: 'mural'
     },
     {
         id: 'pt-2',
@@ -149,7 +149,7 @@ export const artworks: ArtPiece[] = [
         year: '2023',
         medium: 'Oil on Canvas',
         description: 'Interior study.',
-        category: 'painting'
+        category: 'illustration'
     },
     {
         id: 'pt-3',
@@ -158,6 +158,6 @@ export const artworks: ArtPiece[] = [
         year: '2023',
         medium: 'Oil on Canvas',
         description: 'Interior study and composition.',
-        category: 'painting'
+        category: 'illustration'
     }
 ];

@@ -29,15 +29,11 @@ const StuffOfPrintMaking: React.FC<StuffOfPrintMakingProps> = ({ language = 'en'
 
             {/* HERO SECTION */}
             <div className="relative h-[80vh] flex items-center justify-center overflow-hidden">
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
+                <img
+                    src="/images/Printmaking header-3 (1).jpeg"
+                    alt="Printmaking Process Header"
                     className="absolute w-full h-full object-cover"
-                >
-                    <source src="/videos/printmaking-hero.mp4" type="video/mp4" />
-                </video>
+                />
 
                 {/* 75% Dark Overlay */}
                 <div className="absolute inset-0 bg-black/75"></div>

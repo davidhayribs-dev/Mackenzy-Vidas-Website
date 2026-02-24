@@ -15,6 +15,7 @@ const Home = React.lazy(() => import('./components/Home'));
 const CollectionPage = React.lazy(() => import('./components/CollectionPage'));
 const StuffOfPrintMaking = React.lazy(() => import('./components/StuffOfPrintMaking'));
 const ExpoDart = React.lazy(() => import('./components/ExpoDart'));
+const FeedbackRecovery = React.lazy(() => import('./components/FeedbackRecovery'));
 
 // Loading component
 const Loading = () => (
@@ -75,6 +76,17 @@ const App: React.FC = () => {
     }
   }, [location.pathname, pendingScroll, location.state]);
 
+  // Watch route changes to update the active navbar section
+  useEffect(() => {
+    if (location.pathname === '/stuff-of-printmaking') {
+      setCurrentSection(Section.PRINTING);
+    } else if (location.pathname === '/expo-dart') {
+      setCurrentSection(Section.EXPO);
+    } else if (location.pathname === '/illustrations' || location.pathname === '/murals' || location.pathname === '/paintings') {
+      setCurrentSection(Section.GALLERY);
+    }
+  }, [location.pathname]);
+
   // Scroll spy (only active on Home)
   useEffect(() => {
     if (location.pathname !== '/') return;
@@ -114,10 +126,11 @@ const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<Home language={language} onExplore={() => scrollToSection(Section.ABOUT)} />} />
               <Route path="/illustrations" element={<CollectionPage category="illustration" language={language} />} />
-              <Route path="/paintings" element={<CollectionPage category="painting" language={language} />} />
+              {/* <Route path="/paintings" element={<CollectionPage category="painting" language={language} />} /> */}
               <Route path="/murals" element={<CollectionPage category="mural" language={language} />} />
               <Route path="/stuff-of-printmaking" element={<StuffOfPrintMaking language={language} />} />
               <Route path="/expo-dart" element={<ExpoDart language={language} />} />
+              <Route path="/feedback-recovery" element={<FeedbackRecovery />} />
             </Routes>
           </Suspense>
         </main>

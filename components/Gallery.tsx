@@ -84,14 +84,14 @@ const Gallery: React.FC<{ language: Language }> = ({ language }) => {
           onSelect={setSelectedArt}
         />
 
-        <ArtSection
+        {/* <ArtSection
           title={(t.painting as any).name}
           description={(t.painting as any).desc}
           items={getArtworks('painting')}
           viewCollectionText={t.viewCollection}
           collectionLink="/paintings"
           onSelect={setSelectedArt}
-        />
+        /> */}
 
         <ArtSection
           title={(t.mural as any).name}

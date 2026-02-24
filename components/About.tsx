@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, Award } from 'lucide-react';
+import { ExternalLink, User } from 'lucide-react';
 import { Language, translations } from '../translations';
 import ScrollReveal from './ScrollReveal';
 import StaggeredText from './StaggeredText';
@@ -51,11 +51,11 @@ const About: React.FC<AboutProps> = ({ language }) => {
             <ScrollReveal animation="animate-slide-up" delay="0.5s">
               <div className="flex flex-wrap gap-8 pt-8">
                 <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-bold">
-                  <Award size={18} className="text-gray-500" />
+                  <User size={18} className="text-gray-500" />
                   <span>{t.memberships.printmakers}</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-bold">
-                  <Award size={18} className="text-gray-500" />
+                  <User size={18} className="text-gray-500" />
                   <span>{t.memberships.queer}</span>
                 </div>
               </div>
@@ -94,12 +94,16 @@ const About: React.FC<AboutProps> = ({ language }) => {
                 <h4 className="text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-6 font-bold">{t.recognition}</h4>
                 <ul className="space-y-6 relative z-10">
                   <li className="flex justify-between items-start gap-4">
+                    <span className="text-xs text-gray-400">2025</span>
+                    <span className="text-xs text-right leading-relaxed uppercase tracking-wider">{t.certificate}</span>
+                  </li>
+                  <li className="flex justify-between items-start gap-4">
                     <span className="text-xs text-gray-400">2024</span>
                     <span className="text-xs text-right leading-relaxed uppercase tracking-wider">{t.residency}</span>
                   </li>
                   <li className="flex justify-between items-start gap-4">
                     <span className="text-xs text-gray-400">{language === 'en' ? 'Support' : 'Soutien'}</span>
-                    <span className="text-xs text-right leading-relaxed uppercase tracking-wider">{t.support}</span>
+                    <span className="text-xs text-right leading-relaxed uppercase tracking-wider">{t.support.replace(/Support: |Soutien : /g, '')}</span>
                   </li>
                 </ul>
               </div>
@@ -116,7 +120,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
         <div className="space-y-8">
           <ScrollReveal animation="animate-fade-in">
             <div className="flex items-center gap-4">
-              <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono">{language === 'en' ? 'Studio Vignettes' : 'Vignettes du Studio'}</span>
+              <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono">{language === 'en' ? 'Workshops' : 'Ateliers'}</span>
               <div className="h-[1px] flex-1 bg-white/10"></div>
             </div>
           </ScrollReveal>

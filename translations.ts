@@ -7,11 +7,11 @@ export const translations = {
       artist: "The Artist",
       artworks: "Art Works",
       exhibitions: "Exhibitions",
-      artifacts: "Artifacts",
+      artifacts: "Shop",
       oracle: "The Oracle",
       contact: "Contact",
       home: "Mackenzy",
-      printing: "Printing",
+      printing: "Printmaking",
       media: "Media",
       expo: "Expo d'Art"
     },
@@ -21,10 +21,10 @@ export const translations = {
       cta: "Enter the Archive",
       discovery: "Discovery",
       visualArtist: "Visual Artist",
-      mackOfManyTrades: "Mack of Many Trades"
+      mackOfManyTrades: "Welcome to My World"
     },
     about: {
-      manifesto: "Manifesto",
+      manifesto: "About",
       bio1: "With a focus on illustration, painting, and printmaking, art therapy in early childhood ignited her passion for creativity. Mackenzy Vida is a visual artist from Treaty 4 Regina, SK. Her love for accessible art shines in workshops, leading community art projects, and transforming spaces with whimsical murals.",
       quote: "Through expressive linework, Vida is exploring her practice as an emerging francophone artist on the prairies.",
       bio2: "Graduate of the University of Regina in Visual Arts, Vida is a member of SK Printmakers and Sask Queer Entrepreneurs + Professionals, and Fierté d'entreprendre. To share your art is an act of vulnerability.",
@@ -35,10 +35,11 @@ export const translations = {
       location: "Location",
       recognition: "Recent Recognition",
       residency: "Barcelona Engraving Studio Residency",
-      support: "Support: Conseil culturel fransaskois & SK Arts"
+      certificate: "Certificate from Comité FrancoQueer de l'Ouest, Oser avec Fierté",
+      support: "Support: Creative Saskatchewan (2025), Conseil culturel (2025, 2024), SK Arts (2025, 2024)"
     },
     gallery: {
-      index: "Visual Index",
+      index: "Gallery",
       title: "Art Works",
       illustration: {
         name: "Illustration",
@@ -46,7 +47,7 @@ export const translations = {
       },
       painting: {
         name: "Painting",
-        desc: "Exploration of texture and form through acrylic and oil mediums."
+        desc: "Exploration of colour through mediums like acrylic and spray paint"
       },
       mural: {
         name: "Murals",
@@ -63,9 +64,9 @@ export const translations = {
     exhibitions: {
       history: "Engagement History",
       title: "Selected Exhibitions",
-      desc: "A log of spatial installations and physical manifestations across the global void.",
-      internal: "Internal View",
-      archive: "Studio Archive 012",
+      desc: "Group + solo exhibitions",
+      internal: "Photo Credit",
+      archive: "Photos by Rammy Sohal, 2022",
       cv: "Request Full Artist CV",
       status: {
         upcoming: "upcoming",
@@ -125,8 +126,8 @@ export const translations = {
       ]
     },
     store: {
-      title: "Artifacts",
-      subtitle: "Tangible echoes from the studio",
+      title: "Shop",
+      subtitle: "",
       access: "Artist Access",
       close: "Close System",
       inquire: "Inquire Within",
@@ -160,11 +161,11 @@ export const translations = {
     },
     contactForm: {
       title: "Contact",
-      subtitle: "Inquire for collaborations, acquisitions, or simply to gaze into the void together.",
+      subtitle: "Please allow 1-2 business days for a response",
       name: "Name",
       email: "Email",
       message: "Message",
-      submit: "Transmit",
+      submit: "send",
       sending: "Transmitting...",
       success: "Transmission Received.",
       error: "Transmission Failed. The void is silent."
@@ -233,11 +234,11 @@ export const translations = {
       artist: "L'Artiste",
       artworks: "Œuvres",
       exhibitions: "Expositions",
-      artifacts: "Artéfacts",
+      artifacts: "Boutique",
       oracle: "L'Oracle",
       contact: "Contact",
       home: "Mackenzy",
-      printing: "Imprimerie",
+      printing: "Gravure",
       media: "Médias",
       expo: "Expo d'Art"
     },
@@ -247,10 +248,10 @@ export const translations = {
       cta: "Entrer dans l'Archive",
       discovery: "Découverte",
       visualArtist: "Artiste Visuelle",
-      mackOfManyTrades: "Mack aux Multiples Talents"
+      mackOfManyTrades: "Bienvenue dans mon monde"
     },
     about: {
-      manifesto: "Manifeste",
+      manifesto: "À propos",
       bio1: "Mettant l'accent sur l'illustration, la peinture et la gravure, l'art-thérapie dans la petite enfance a allumé sa passion pour la créativité. Mackenzy Vida est une artiste visuelle du Traité 4, Regina, SK. Son amour pour l'art accessible brille à travers des ateliers, la direction de projets artistiques communautaires et la transformation d'espaces avec des murales fantaisistes.",
       quote: "À travers des lignes expressives, Vida explore sa pratique en tant qu'artiste francophone émergente dans les Prairies.",
       bio2: "Diplômée de l'Université de Regina en arts visuels, Vida est membre de SK Printmakers et de Sask Queer Entrepreneurs + Professionals, ainsi que de Fierté d'entreprendre. Partager son art est un acte de vulnérabilité.",
@@ -261,10 +262,11 @@ export const translations = {
       location: "Emplacement",
       recognition: "Reconnaissance Récente",
       residency: "Résidence au Barcelona Engraving Studio",
-      support: "Soutien : Conseil culturel fransaskois et SK Arts"
+      certificate: "Certificat du Comité FrancoQueer de l'Ouest, Oser avec Fierté",
+      support: "Soutien : Creative Saskatchewan (2025), Conseil culturel (2025, 2024), SK Arts (2025, 2024)"
     },
     gallery: {
-      index: "Index Visuel",
+      index: "Galerie",
       title: "Œuvres d'Art",
       illustration: {
         name: "Illustration",
@@ -272,7 +274,7 @@ export const translations = {
       },
       painting: {
         name: "Peinture",
-        desc: "Exploration de la texture et de la forme à travers l'acrylique et l'huile."
+        desc: "Exploration de la couleur à travers des médiums comme l'acrylique et la peinture en aérosol."
       },
       mural: {
         name: "Murales",
@@ -289,9 +291,9 @@ export const translations = {
     exhibitions: {
       history: "Historique d'Engagement",
       title: "Expositions Sélectionnées",
-      desc: "Un registre d'installations spatiales et de manifestations physiques à travers le vide global.",
-      internal: "Vue Interne",
-      archive: "Archive du Studio 012",
+      desc: "Expositions de groupe + solo",
+      internal: "Crédit Photo",
+      archive: "Photos de Rammy Sohal, 2022",
       cv: "Demander le CV complet",
       status: {
         upcoming: "à venir",
@@ -351,8 +353,8 @@ export const translations = {
       ]
     },
     store: {
-      title: "Artéfacts",
-      subtitle: "Échos tangibles du studio",
+      title: "Boutique",
+      subtitle: "",
       access: "Accès Artiste",
       close: "Fermer le Système",
       inquire: "S'enquérir",
@@ -386,11 +388,11 @@ export const translations = {
     },
     contactForm: {
       title: "Contact",
-      subtitle: "Demander une collaboration, une acquisition, ou simplement contempler le vide ensemble.",
+      subtitle: "Veuillez prévoir 1 à 2 jours ouvrables pour une réponse.",
       name: "Nom",
       email: "Courriel",
       message: "Message",
-      submit: "Transmettre",
+      submit: "envoyer",
       sending: "Transmission...",
       success: "Transmission Reçue.",
       error: "Échec de la Transmission. Le vide est silencieux."

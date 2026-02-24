@@ -7,9 +7,9 @@ import { Language, translations } from '../translations';
 const exhibitions: Exhibition[] = [
   {
     id: '1',
-    title: "Remember to try again // N'oubliez pas d'essayer à nouveau",
+    title: "For the love of Printmaking // Pour l'amour de la Gravure",
     location: 'QEII Gallery, Regina, SK',
-    date: '2026',
+    date: '2027',
     status: 'upcoming'
   },
   {
@@ -127,7 +127,7 @@ const ExhibitionLog: React.FC<ExhibitionLogProps> = ({ language }) => {
                   </div>
 
                   <div className="space-y-4">
-                    <h3 className="text-4xl md:text-5xl font-serif tracking-tight group-hover:italic transition-all duration-500">{ex.title}</h3>
+                    <h3 className="text-2xl md:text-3xl font-serif tracking-tight group-hover:italic transition-all duration-500">{ex.title}</h3>
                     <div className="flex flex-wrap gap-8 text-[11px] uppercase tracking-[0.2em] text-gray-400 font-bold">
                       <div className="flex items-center gap-2">
                         <MapPin size={12} className="text-white/30" />
@@ -148,10 +148,33 @@ const ExhibitionLog: React.FC<ExhibitionLogProps> = ({ language }) => {
         </div>
       </div>
 
-      {/* Interactive CV Section - Full Width */}
+      {/* Interactive CV Section - Hidden */}
       <div className="max-w-[1400px] mx-auto px-6 mt-32">
-        <ScrollReveal animation="animate-slide-up" delay="0.5s">
+        {/* <ScrollReveal animation="animate-slide-up" delay="0.5s">
           <InteractiveCV />
+        </ScrollReveal> */}
+        <ScrollReveal animation="animate-slide-up" delay="0.5s">
+          <div className="flex flex-col items-center justify-center text-center py-16 border border-white/10 bg-white/5">
+            <h3 className="text-2xl font-serif tracking-tight mb-4">
+              {language === 'en' ? 'CV Available Upon Request' : 'CV Disponible sur Demande'}
+            </h3>
+            <p className="text-sm text-gray-400 mb-8 max-w-md">
+              {language === 'en'
+                ? 'Please use the contact form to reach out and request a complete version of my Artist CV.'
+                : "Veuillez utiliser le formulaire de contact pour nous contacter et demander une version complète de mon CV d'artiste."}
+            </p>
+            <button
+              onClick={() => {
+                const element = document.getElementById('contact');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="px-8 py-4 bg-white text-black text-xs uppercase tracking-widest font-bold hover:bg-gray-200 transition-colors"
+            >
+              {language === 'en' ? 'Contact Me' : 'Contactez-moi'}
+            </button>
+          </div>
         </ScrollReveal>
       </div>
     </section>

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "2ES5BDVMtTAit2lfi28w",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060634458.png?alt=media&token=ad0dd2af-bdf5-42c3-8b57-91ce0caab931",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060635,
+      "nanoseconds": 234000000
+    },
+    "comment": "Love this layout",
+    "name": "Anonymous"
+  },
+  {
+    "id": "6pACKJIbAqqAGPwpEOvz",
+    "comment": "Change to \"about\"",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060232,
+      "nanoseconds": 325000000
+    },
+    "name": "Anonymous",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060231759.png?alt=media&token=2cf14fa6-b4e0-4d25-b721-2556d64d4aba"
+  },
+  {
+    "id": "8gVVb016ANOfCQoWvEXh",
+    "comment": "Remove text, keep arrow",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770059998,
+      "nanoseconds": 259000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770059997664.png?alt=media&token=3cce9028-ea93-469c-9f95-534c24520727",
+    "name": "Anonymous"
+  },
+  {
+    "id": "9vaQ55tPvbqeuDV8AowA",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770064226,
+      "nanoseconds": 492000000
+    },
+    "name": "Anonymous",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770064225700.png?alt=media&token=21c53e35-d27f-4f18-aaec-91a7ab46dbe4",
+    "comment": "Remove twitter icon, could replace with youtube or tiktok. Also remove newsletter prompt"
+  },
+  {
+    "id": "AHKRsDrR0xngeZIaXMd6",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770062412,
+      "nanoseconds": 130000000
+    },
+    "name": "Anonymous",
+    "comment": "Change sub header to \"Please allow 1-2 business days for a response\"",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770062411475.png?alt=media&token=3ea896e1-895d-44ee-bc50-4e4a18f3de3c"
+  },
+  {
+    "id": "CMvLGkkq1yskMP8RTvIZ",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061286,
+      "nanoseconds": 555000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061285064.png?alt=media&token=c137a091-cbb6-4c05-9279-3cfec6015661",
+    "comment": "Move to Illustration, technically this is a digital drawing that was printed as a vinyl sticker",
+    "name": "Anonymous"
+  },
+  {
+    "id": "FMa12bfV8AqOEnCNCpRb",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060194,
+      "nanoseconds": 956000000
+    },
+    "comment": "If I send a png of the name in my handwriting, could we change it to that? ",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060194025.png?alt=media&token=e18cac2c-109a-4170-9a54-61785cd55884",
+    "name": "Anonymous"
+  },
+  {
+    "id": "FWqVhZlvW7twsJY39YNT",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060929,
+      "nanoseconds": 770000000
+    },
+    "comment": "Change to \"workshops\"",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060929046.png?alt=media&token=15037c2c-105d-48ee-96ef-031d4ed8e22d",
+    "name": "Anonymous"
+  },
+  {
+    "id": "IeQkknz7qNzfiaJc2Qwb",
+    "comment": "Update \"Printing\" to \"Printmaking\"",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770079509,
+      "nanoseconds": 921000000
+    },
+    "name": "Anonymous",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770079509361.png?alt=media&token=e7d9596e-84e9-4d6d-805d-d8bde898b8c9"
+  },
+  {
+    "id": "RBWh6syJp385znv4waCS",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060040457.png?alt=media&token=b461705a-930d-43be-ac31-9eeb8fa47692",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060040,
+      "nanoseconds": 963000000
+    },
+    "comment": "Change to \"Shop\"",
+    "name": "Anonymous"
+  },
+  {
+    "id": "SST4UYpWRZ1VamWYP8aq",
+    "name": "Anonymous",
+    "comment": "Update exhibition title to say \"Pour l'amour de la Gravure // For the love of Printmaking \" \n\nChange date to 2027",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061472,
+      "nanoseconds": 132000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061471027.png?alt=media&token=cb28f0dd-3959-4cf4-9495-15d56620f852"
+  },
+  {
+    "id": "V7L5AcETHJEdNUnryyZN",
+    "name": "Anonymous",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060331009.png?alt=media&token=8c279586-536e-4930-8f68-0b4613708c93",
+    "comment": "Change icon to a person maybe? Like the MSN icon, right now these sort of look like awards. Open to suggestions to help clarify ",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060331,
+      "nanoseconds": 912000000
+    }
+  },
+  {
+    "id": "WaMOdgOMdUKeWFVxl5xH",
+    "comment": "Photo credit: \" Photos by Rammy Sohal, 2022 \"",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061552465.png?alt=media&token=64487f04-6b8c-4ffc-aeff-ba4bf175188b",
+    "name": "Anonymous",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061553,
+      "nanoseconds": 677000000
+    }
+  },
+  {
+    "id": "XVFCmF65bGqX3AMlFWCj",
+    "comment": "Remove",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060354,
+      "nanoseconds": 479000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060353891.png?alt=media&token=69091dcc-0aae-4a37-a2fb-f80ec924435e",
+    "name": "Anonymous"
+  },
+  {
+    "id": "Y6g8SdhwqEXBgq8D1pmn",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060613,
+      "nanoseconds": 31000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060612195.png?alt=media&token=6b10b50d-1ee7-42a5-8b0a-435c5f8d57a8",
+    "comment": "(Add) 2025: Certificate from Comité FrancoQueer de l'Ouest, Oser avec Fierté \n\nSupport: Creative Saskatchewan (2025), Conseil culturel (2025, 2024), SK Arts (2025, 2024)",
+    "name": "Anonymous"
+  },
+  {
+    "id": "YLlPtieqOqBdjbPoS0Kg",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770059977,
+      "nanoseconds": 474000000
+    },
+    "comment": "Change to “Hello world!” Traditionally, it's the first text program developers use to test systems",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770059976352.png?alt=media&token=e9f7c74b-171b-49f5-b941-8894c56c4645",
+    "name": "Anonymous"
+  },
+  {
+    "id": "YN46P5FVMEdsKctINEMH",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061516000.png?alt=media&token=bd386881-3ac2-4034-9c58-bacc465c9314",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061516,
+      "nanoseconds": 760000000
+    },
+    "comment": "Small text at bottom change to \"Group + solo exhibitions\"",
+    "name": "Anonymous"
+  },
+  {
+    "id": "YWIBpdSUMIXep6539aQo",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770060145,
+      "nanoseconds": 62000000
+    },
+    "comment": "Remove background animation, seems unnatural. Neat idea for a different concept",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770060143868.png?alt=media&token=633ecee9-86ad-46fa-877a-76f099e4d015",
+    "name": "Anonymous"
+  },
+  {
+    "id": "Zq5avosHUtMIMSZeVCp6",
+    "name": "Anonymous",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061933,
+      "nanoseconds": 693000000
+    },
+    "comment": "For this section could we have the CV hidden and available \"upon request\". Maybe added as a button folks can click to take them to my contact form",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061932694.png?alt=media&token=014d40e9-4d6b-486c-bbe4-9bbe7050b9fc"
+  },
+  {
+    "id": "c1pE4HjNhK7EVvF5lCr1",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770059223,
+      "nanoseconds": 833000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770059205836.png?alt=media&token=750bec14-38ea-4cec-b90f-bbff118ab3cc",
+    "name": "Anonymous",
+    "comment": "Testing"
+  },
+  {
+    "id": "cw9BgFVC3MiuFxshvhCj",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061056241.png?alt=media&token=f9035c25-fbcc-42c1-a748-dcdacac69c1c",
+    "comment": "Could we remove? If something needs to be there it could say \"Gallery\"",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061056,
+      "nanoseconds": 735000000
+    },
+    "name": "Anonymous"
+  },
+  {
+    "id": "lbxwKJ3HtXpkZ4AcIH7y",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770062119166.png?alt=media&token=23744ea7-0214-4e75-b7fc-e5d44c90a40e",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770062120,
+      "nanoseconds": 721000000
+    },
+    "name": "Anonymous",
+    "comment": "LOVE the scrolling exhibitions. Could we have the headers a bit smaller?"
+  },
+  {
+    "id": "s6jm92fYzXD9K2LYkLFM",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061213121.png?alt=media&token=41d0b84d-3d98-4b3a-8a77-976f40237a6c",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061214,
+      "nanoseconds": 230000000
+    },
+    "comment": "Change to \"Exploration of colour through mediums like acrylic and spray paint\"",
+    "name": "Anonymous"
+  },
+  {
+    "id": "vyqk4FrdePVg6nxs3psx",
+    "name": "Anonymous",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770062337138.png?alt=media&token=578ed7d9-7273-4561-9427-3314663c64f6",
+    "comment": "Change button to \"Send\" instead of transmit",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770062338,
+      "nanoseconds": 99000000
+    }
+  },
+  {
+    "id": "w1Xc46uMfT2sGhEZseIG",
+    "name": "Anonymous",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061025,
+      "nanoseconds": 306000000
+    },
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061024449.png?alt=media&token=0443d900-6f0d-4f88-9fb1-387f2f46d990",
+    "comment": "Remove \"Silver Sun artist residency\" logo\nAdd \"Creative Saskatchewan\", \"SK Arts, RPIRG, SK Printmakers\" logo"
+  },
+  {
+    "id": "xz3TJJXN8P58qUP6ALDW",
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/feedback%2Fscreenshot_1770061391341.png?alt=media&token=4d76e113-18b5-4310-871c-196464d162cb",
+    "comment": "This could be combined with murals, let's remove the section",
+    "name": "Anonymous",
+    "createdAt": {
+      "type": "firestore/timestamp/1.0",
+      "seconds": 1770061392,
+      "nanoseconds": 392000000
+    }
+  }
+]
