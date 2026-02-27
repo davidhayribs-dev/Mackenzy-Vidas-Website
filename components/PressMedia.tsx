@@ -4,18 +4,22 @@ import { ArrowUpRight } from 'lucide-react';
 import { Language, translations } from '../translations';
 
 interface PressMediaProps {
-    language: Language;
+    language?: Language;
+    title?: string;
 }
 
-const PressMedia: React.FC<PressMediaProps> = ({ language }) => {
-    const t = translations[language].media;
+const PressMedia: React.FC<PressMediaProps> = ({
+    language = 'en',
+    title
+}) => {
+    const t = translations[language]?.media || translations['en'].media;
 
     return (
         <section id="media" className="bg-void-black text-white">
             <div className="max-w-[1600px] mx-auto px-6 py-16 md:py-24">
                 <div className="mb-10 md:mb-20 pt-12 border-t border-white/10">
                     <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-6 block">{t.section}</span>
-                    <h2 className="text-4xl md:text-8xl font-serif font-bold tracking-tighter">{t.title}</h2>
+                    <h2 className="text-4xl md:text-8xl font-serif font-bold tracking-tighter">{title || t.title}</h2>
                 </div>
 
                 <div className="space-y-0 divide-y divide-white/10 border-t border-b border-white/10">

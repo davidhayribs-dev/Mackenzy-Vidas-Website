@@ -16,6 +16,7 @@ const CollectionPage = React.lazy(() => import('./components/CollectionPage'));
 const StuffOfPrintMaking = React.lazy(() => import('./components/StuffOfPrintMaking'));
 const ExpoDart = React.lazy(() => import('./components/ExpoDart'));
 const FeedbackRecovery = React.lazy(() => import('./components/FeedbackRecovery'));
+const BuilderPage = React.lazy(() => import('./components/BuilderPage'));
 
 // Loading component
 const Loading = () => (
@@ -131,6 +132,7 @@ const App: React.FC = () => {
               <Route path="/stuff-of-printmaking" element={<StuffOfPrintMaking language={language} />} />
               <Route path="/expo-dart" element={<ExpoDart language={language} />} />
               <Route path="/feedback-recovery" element={<FeedbackRecovery />} />
+              <Route path="/*" element={<BuilderPage language={language} />} />
             </Routes>
           </Suspense>
         </main>

@@ -2,17 +2,31 @@ import React, { useState, useEffect } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { Language, translations } from '../translations';
 
-interface HeroProps {
-  onExplore: () => void;
-  language: Language;
+export interface HeroProps {
+  onExplore?: () => void;
+  language?: Language;
+  title?: string;
+  subtitle?: string;
+  bgImage?: string;
 }
 
-const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
-  const t = translations[language].hero;
+const Hero: React.FC<HeroProps> = ({
+  onExplore,
+  language = 'en',
+  title = "MACKENZY VIDA",
+  subtitle,
+  bgImage = "/images/Landing page-2 (1).jpeg"
+}) => {
+  const t = translations[language]?.hero || translations['en'].hero;
   const [showVisualArtist, setShowVisualArtist] = useState(false);
   const [startTypewriter, setStartTypewriter] = useState(false);
-  const [videoEnded, setVideoEnded] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+
+  const displaySubtitle = subtitle || t.mackOfManyTrades || "Welcome to My World";
+
+  // Quick parsing for the title if it has a space to break it like the original
+  const [firstWord, ...restWords] = title.split(' ');
+  const secondLine = restWords.join(' ');
 
   useEffect(() => {
     // Scroll listener for Parallax
@@ -21,13 +35,11 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
     };
     window.addEventListener('scroll', handleScroll);
 
-    // Timers based on Video START
-    // "Visual Artist": 1s after start
+    // Timers based on Mount
     const artistTimer = setTimeout(() => {
       setShowVisualArtist(true);
     }, 1000);
 
-    // Subtitle: 1.5s after start
     const subtitleTimer = setTimeout(() => {
       setStartTypewriter(true);
     }, 1500);
@@ -39,28 +51,21 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
     };
   }, []);
 
-  const handleVideoEnd = () => {
-    setVideoEnded(true);
-  };
-
   return (
-    <div className="relative h-screen bg-void-black overflow-hidden flex flex-col items-center justify-center">
-
+    <div className="relative h-screen bg-void-black overflow-hidden flex flex-col items-center justify-center builder-hero-section">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/Landing page-2 (1).jpeg"
-          alt="Mackenzy Vida Hero Background"
+          src={bgImage}
+          alt={title}
           className="w-full h-full object-cover"
         />
-        {/* Local Overlay: 80% opacity as set by user */}
         <div className="absolute inset-0 bg-black/80 z-10"></div>
       </div>
 
       {/* Content */}
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4 w-full max-w-7xl mx-auto">
-
-        {/* Visual Artist - Smaller, appears 1s into video */}
+        {/* Visual Artist */}
         <div
           className={`transition-opacity duration-1000 ease-in-out ${showVisualArtist ? 'opacity-100' : 'opacity-0'}`}
           style={{ transform: `translate3d(0, ${scrollY * 0.0}px, 0)` }}
@@ -70,28 +75,29 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
           </h2>
         </div>
 
-        {/* MACKENZY VIDA - Static Header */}
+        {/* Dynamic Title Header */}
         <h1
-          className="text-[15vw] md:text-[12vw] leading-[0.8] font-bold text-white tracking-tighter mix-blend-overlay opacity-90 select-none text-center w-full py-4 flex flex-col items-center justify-center"
+          className="text-[15vw] md:text-[12vw] leading-[0.8] font-bold text-white tracking-tighter mix-blend-overlay opacity-90 select-none text-center w-full py-4 flex flex-col items-center justify-center uppercase"
         >
-          MACKENZY
-          <span className="block text-[12vw] md:text-[10vw]">
-            VIDA
-          </span>
+          {firstWord}
+          {secondLine && (
+            <span className="block text-[12vw] md:text-[10vw]">
+              {secondLine}
+            </span>
+          )}
         </h1>
 
-        {/* Typewriter Subtitle - Bigger than Visual Artist, starts 1.5s after video START */}
+        {/* Typewriter Subtitle */}
         <div
           className="mt-6 md:mt-8 h-8 md:h-12 overflow-hidden"
           style={{ transform: `translate3d(0, ${scrollY * -0.0}px, 0)` }}
         >
-          {/* Subtitle text size increased */}
           <div className="text-2xl md:text-5xl">
-            <Typewriter text={t.mackOfManyTrades || "Welcome to My World"} delay={0} shouldStart={startTypewriter} />
+            <Typewriter text={displaySubtitle} delay={0} shouldStart={startTypewriter} />
           </div>
         </div>
 
-        {/* Explore Button - Fades in with subtitle */}
+        {/* Explore Button */}
         <div
           className={`mt-12 md:mt-16 transition-opacity duration-1000 delay-500 ${startTypewriter ? 'opacity-100' : 'opacity-0'}`}
           style={{ transform: `translate3d(0, ${scrollY * -0.0}px, 0)` }}
@@ -103,13 +109,12 @@ const Hero: React.FC<HeroProps> = ({ onExplore, language }) => {
             <ArrowDown className="w-4 h-4 animate-bounce" />
           </button>
         </div>
-
       </div >
     </div >
   );
 };
 
-// Simple Typewriter Component
+// Simple Typewriter Component (unchanged logic)
 const Typewriter: React.FC<{ text: string, delay: number, shouldStart?: boolean }> = ({ text = "", delay, shouldStart = true }) => {
   const [displayText, setDisplayText] = useState('');
   const [hasStarted, setHasStarted] = useState(false);
@@ -124,7 +129,7 @@ const Typewriter: React.FC<{ text: string, delay: number, shouldStart?: boolean 
         setDisplayText(text.substring(0, i + 1));
         i++;
         if (i === text.length) clearInterval(interval);
-      }, 100); // Speed of typing
+      }, 100);
       return () => clearInterval(interval);
     }, delay);
     return () => clearTimeout(timeout);

@@ -59,9 +59,19 @@ const ArtSection: React.FC<{
   </div>
 );
 
-const Gallery: React.FC<{ language: Language }> = ({ language }) => {
+export interface GalleryProps {
+  language?: Language;
+  indexText?: string;
+  title?: string;
+}
+
+const Gallery: React.FC<GalleryProps> = ({
+  language = 'en',
+  indexText,
+  title
+}) => {
   const [selectedArt, setSelectedArt] = useState<ArtPiece | null>(null);
-  const t = translations[language].gallery;
+  const t = translations[language]?.gallery || translations['en'].gallery;
 
   const getArtworks = (cat: ArtPiece['category']) => artworks.filter(a => a.category === cat);
 
@@ -69,9 +79,9 @@ const Gallery: React.FC<{ language: Language }> = ({ language }) => {
     <section className="py-16 md:py-32 px-6 md:px-12 bg-white text-black relative">
       <div className="max-w-7xl mx-auto">
         <div className="mb-20 md:mb-32">
-          <span className="text-[10px] uppercase tracking-[0.5em] text-gray-400 font-mono mb-4 block">{t.index}</span>
+          <span className="text-[10px] uppercase tracking-[0.5em] text-gray-400 font-mono mb-4 block">{indexText || t.index}</span>
           <h2 className="text-6xl md:text-9xl font-serif tracking-tighter mb-12">
-            <StaggeredText text={t.title} staggerDelay={0.05} />
+            <StaggeredText text={title || t.title} staggerDelay={0.05} />
           </h2>
         </div>
 

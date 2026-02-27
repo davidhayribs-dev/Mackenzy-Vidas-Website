@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { ExternalLink, User } from 'lucide-react';
 import { Language, translations } from '../translations';
@@ -6,12 +5,24 @@ import ScrollReveal from './ScrollReveal';
 import StaggeredText from './StaggeredText';
 import LogoMarquee from './LogoMarquee';
 
-interface AboutProps {
-  language: Language;
+export interface AboutProps {
+  language?: Language;
+  manifesto?: string;
+  bio1?: string;
+  quote?: string;
+  bio2?: string;
+  portraitImage?: string;
 }
 
-const About: React.FC<AboutProps> = ({ language }) => {
-  const t = translations[language].about;
+const About: React.FC<AboutProps> = ({
+  language = 'en',
+  manifesto,
+  bio1,
+  quote,
+  bio2,
+  portraitImage = "https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/MVida%20headshot.jpg?alt=media&token=9abca39f-ee77-4f90-8a15-b4d3c5b2781b"
+}) => {
+  const t = translations[language]?.about || translations['en'].about;
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -30,7 +41,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
           <div className="lg:col-span-7 space-y-12">
             <ScrollReveal animation="animate-slide-up" duration="1s">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-4 block">{t.manifesto}</span>
+                <span className="text-[10px] uppercase tracking-[0.6em] text-gray-500 font-mono mb-4 block">{manifesto || t.manifesto}</span>
                 <h2 className="text-5xl md:text-8xl font-serif font-bold tracking-tighter leading-none mb-8">
                   <StaggeredText text="Mackenzy" /> <br />
                   <StaggeredText text="Vida" initialDelay={0.3} />
@@ -40,11 +51,11 @@ const About: React.FC<AboutProps> = ({ language }) => {
 
             <ScrollReveal animation="animate-fade-in" delay="0.3s">
               <div className="space-y-8 text-lg md:text-xl font-light leading-relaxed text-gray-300">
-                <p>{t.bio1}</p>
+                <p>{bio1 || t.bio1}</p>
                 <p className="italic font-serif text-white border-l border-white/20 pl-8">
-                  "{t.quote}"
+                  "{quote || t.quote}"
                 </p>
-                <p>{t.bio2}</p>
+                <p>{bio2 || t.bio2}</p>
               </div>
             </ScrollReveal>
 
@@ -71,7 +82,7 @@ const About: React.FC<AboutProps> = ({ language }) => {
               >
                 {/* Main portrait image in full color */}
                 <img
-                  src="https://firebasestorage.googleapis.com/v0/b/mackenzy-vida-31d39.firebasestorage.app/o/MVida%20headshot.jpg?alt=media&token=9abca39f-ee77-4f90-8a15-b4d3c5b2781b"
+                  src={portraitImage}
                   alt="Mackenzy Vida Portrait"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-[2s]"
                   loading="lazy"
